@@ -1,0 +1,64 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded files and generated reports
+uploads/*
+!uploads/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Raw datasets - do not upload financial or personal data
+datasets/
+ 
+# Temporary and backup files
+*.bak
+*.tmp
+*_before_upgrade.*
+*_before_security.*
+*_backup.*
+*.zip
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Local validation and test datasets
+fraud_validation.csv
+test_transactions.csv
+*.csv
+
+# Older application backups
+*_before_calibration.*
+# Legacy duplicate files
+/app/app.js
+/app/run.py
+/app/style.css
+
+# Old model versions
+/models/phishing/phishing_model.pkl
+/models/phishing/phishing_model_v2_before_audit.pkl
+
+# Local test scripts
+/test_phishing.py
+/test_phishing_v2.py

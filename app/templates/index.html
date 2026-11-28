@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f1e">
+    <meta name="description" content="CyberShield AI Security Platform - phishing detection and transaction fraud analytics.">
+
+    <title>CyberShield | AI Security Platform</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="/">
+            <span class="brand-mark">C</span>
+            <span>
+                CYBER<span class="brand-accent">SHIELD</span>
+                <small>AI SECURITY PLATFORM</small>
+            </span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a class="nav-link active" href="#overview">◈ <span>Overview</span></a>
+        <a class="nav-link" href="#phishing">⌁ <span>Phishing scanner</span></a>
+        <a class="nav-link" href="#fraud">▤ <span>Fraud analytics</span></a>
+        <a class="nav-link" href="#model-intelligence">✧ <span>Model intelligence</span></a>
+        <a class="nav-link" href="#history">◷ <span>Scan history</span></a>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            AI engines loaded
+            <small>Local development environment</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <span class="topbar-label">SECURITY OPERATIONS</span>
+                <h2>Command Center</h2>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+                <span id="today"></span>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero" id="overview">
+
+            <div class="hero-content">
+                <span class="eyebrow">INTELLIGENCE · DETECTION · RESPONSE</span>
+
+                <h1>
+                    See threats before<br>
+                    they become risks.
+                </h1>
+
+                <p>
+                    AI-assisted phishing URL screening and transaction
+                    fraud analysis in one security workspace.
+                </p>
+
+                <a href="#phishing" class="hero-button">
+                    Start a security scan →
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="hero-shield">⬡</div>
+                <div class="hero-glow"></div>
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    TOTAL SCANS <span>↗</span>
+                </div>
+                <strong id="totalScans">{{ stats.total_scans }}</strong>
+                <small>All recorded analyses</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    PHISHING SCANS <span>⌁</span>
+                </div>
+                <strong id="phishingScans">{{ stats.phishing_scans }}</strong>
+                <small>URL checks performed</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    FRAUD BATCHES <span>▤</span>
+                </div>
+                <strong id="fraudScans">{{ stats.fraud_scans }}</strong>
+                <small>Transaction files analyzed</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    THREATS FLAGGED <span>⚑</span>
+                </div>
+                <strong id="threatsDetected">{{ stats.threats_detected }}</strong>
+                <small>Model-flagged results</small>
+            </article>
+
+        </section>
+
+        <!-- PHISHING SCANNER -->
+        <section class="section-heading" id="phishing">
+            <div>
+                <span class="section-number">01 / WEB PROTECTION</span>
+                <h2>Phishing URL scanner</h2>
+                <p>Analyze a complete URL with the trained character-level text model.</p>
+            </div>
+            <span class="model-ready">● MODEL READY</span>
+        </section>
+
+        <section class="panel scanner-panel">
+
+            <div class="panel-icon">⌁</div>
+
+            <div class="panel-content">
+
+                <label for="scanInput">URL TO ANALYZE</label>
+
+                <div class="input-row">
+                    <input
+                        type="url"
+                        id="scanInput"
+                        placeholder="https://example.com"
+                        autocomplete="url"
+                    >
+
+                    <button
+                        id="scanButton"
+                        onclick="scanNow()"
+                        class="button-primary"
+                    >
+                        Analyze URL →
+                    </button>
+                </div>
+
+                <div class="helper-text">
+                    Enter a full URL including http:// or https://
+                </div>
+
+                <div id="result" class="result-box" aria-live="polite"></div>
+
+            </div>
+
+        </section>
+
+        <!-- FRAUD ANALYTICS -->
+        <section class="section-heading" id="fraud">
+            <div>
+                <span class="section-number">02 / TRANSACTION PROTECTION</span>
+                <h2>Fraud transaction analytics</h2>
+                <p>Upload a CSV containing the feature columns used to train the fraud model.</p>
+            </div>
+            <span class="model-ready">● MODEL READY</span>
+        </section>
+
+        <section class="panel">
+
+            <div class="upload-head">
+                <div class="panel-icon">▤</div>
+                <div>
+                    <h3>Batch transaction analysis</h3>
+                    <p>CSV only · Up to 50,000 rows · Maximum 10 MB</p>
+                </div>
+            </div>
+
+            <div class="upload-zone">
+
+                <div class="upload-symbol">↑</div>
+
+                <label for="fraudFile">
+                    Choose transaction CSV
+                </label>
+
+                <input
+                    type="file"
+                    id="fraudFile"
+                    accept=".csv"
+                >
+
+                <small id="fileName">
+                    Expected features: Time, V1–V28, Amount
+                </small>
+
+            </div>
+
+            <div class="action-row">
+
+                <button
+                    class="button-primary"
+                    id="fraudButton"
+                    onclick="analyzeFraud()"
+                >
+                    Analyze transactions →
+                </button>
+
+                <button
+                    class="button-secondary"
+                    id="downloadReportButton"
+                    onclick="downloadFraudReport()"
+                    disabled
+                >
+                    Download PDF report ↓
+                </button>
+
+                <button
+                    class="button-secondary"
+                    id="downloadCSVButton"
+                    onclick="downloadFraudCSV()"
+                    disabled
+                >
+                    Export CSV ↓
+                </button>
+
+            </div>
+
+            <!-- DYNAMIC FRAUD RESULTS AND CHARTS -->
+            <div id="fraudResults" aria-live="polite"></div>
+
+        </section>
+
+        <!-- MODEL INTELLIGENCE -->
+        <section class="section-heading model-intelligence" id="model-intelligence">
+
+            <div>
+                <span class="section-number">03 / MODEL INTELLIGENCE</span>
+                <h2>What influences fraud predictions?</h2>
+                <p>
+                    Explore the strongest features influencing the
+                    Logistic Regression fraud model.
+                </p>
+            </div>
+
+            <button
+                class="button-secondary"
+                id="loadExplainabilityButton"
+                onclick="loadExplainability()"
+            >
+                Load model insights ↻
+            </button>
+
+            <div id="explainabilityResults" aria-live="polite">
+                <p>
+                    Load model insights to explore the top 10 model coefficients.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- AUDIT TRAIL -->
+        <section class="section-heading" id="history">
+
+            <div>
+                <span class="section-number">04 / AUDIT TRAIL</span>
+                <h2>Recent scan activity</h2>
+                <p>Latest analyses recorded in the local SQLite database.</p>
+            </div>
+
+            <button
+                class="button-secondary"
+                onclick="refreshDashboard()"
+            >
+                Refresh ↻
+            </button>
+
+        </section>
+
+        <section class="panel history-panel">
+
+            <div class="table-scroll">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TYPE</th>
+                            <th>INPUT / BATCH</th>
+                            <th>RESULT</th>
+                            <th>CONFIDENCE</th>
+                            <th>TIME</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                        {% for row in history %}
+                        <tr>
+                            <td>{{ row.scan_type }}</td>
+                            <td>{{ row.input_value }}</td>
+                            <td>{{ row.result }}</td>
+                            <td>
+                                {% if row.confidence is not none %}
+                                    {{ "%.2f"|format(row.confidence) }}%
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>{{ row.scanned_at }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No scan activity recorded yet.</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="history-footer">
+                <span>Showing latest activity</span>
+
+                <button
+                    class="button-danger"
+                    onclick="clearHistory()"
+                >
+                    Clear history
+                </button>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <span>CYBERSHIELD</span>
+            · AI-assisted security screening platform
+            <span class="footer-version">VERSION 3.0</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}?v=5" defer></script>
+
+</body>
+</html>
